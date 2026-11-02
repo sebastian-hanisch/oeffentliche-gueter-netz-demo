@@ -1,7 +1,6 @@
 # Öffentliche Güter im Netz: wer trägt bei, wer fährt mit? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-oeffentliche-gueter-netz-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-oeffentliche-gueter-netz-demo.streamlit.app/)**
 
 Zweites Stück der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Vorgänger: [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo), Kante *Komplement gegen Substitut*; geplante Folge: Zahlungsketten, Netzbildung). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Best-Shot-Spiel** auf einem Netz nach Bramoullé und Kranton. Vehikel: ein synthetisches Netz von Betrieben, die ein Gemeinschaftsgut (eine Rampe, ein Zollzugang, ein Tracking-Dienst) selbst bereitstellen oder bei einem bereitstellenden Nachbarn mitnutzen können. Es gibt keine Daten echter Betriebe.
 
@@ -159,4 +158,4 @@ Gebaut mit Streamlit, Plotly und NumPy.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Spiele auf Netzen: vom Netzspiel zur Netzbildung](https://sebastianhanisch.net/konzepte-spiele-auf-netzen.html).
