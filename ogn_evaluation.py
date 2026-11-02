@@ -207,7 +207,7 @@ def verdict_sweep_selection(rows: list[dict]) -> tuple[str, str]:
     worst_harm = max(r["harm"] for r in rows)
     return "info", (f"Das schlechteste Gleichgewicht hat im Median das {_num(lo['median'])}-Fache der Bereitsteller des besten bei n = {lo['n']} und das {_num(hi['median'])}-Fache bei n = {hi['n']} "
                     f"(90-%-Quantil {_num(hi['p90'])}); in {_pct(hi['gt1'])} % der Netze mit n = {hi['n']} gibt es überhaupt ein Auswahlproblem. "
-                    f"Dass eine zusätzliche Kante das Ergebnis verschlechtert, kommt selten vor (höchstens {_pct(worst_harm)} % der Netze je Größe).")
+                    f"Dass eine zufällig hinzugefügte Kante das Ergebnis verschlechtert, kommt selten vor (höchstens {_pct(worst_harm)} % der Netze je Größe).")
 
 
 def verdict_sweep_dynamics(res: dict) -> tuple[str, str]:

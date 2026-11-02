@@ -56,6 +56,6 @@ PRESET_HELP = {
     "Standardfall (Voreinstellung)": "Zufallsnetz mit 12 Betrieben: Das beste Gleichgewicht hat die wenigsten Bereitsteller.",
     "Schlechtestes Gleichgewicht": "Dasselbe Netz, aber das Gleichgewicht mit den meisten Bereitstellern: gleiche Regeln, höhere Kosten.",
     "Skalenfreies Netz: Hubs tragen bei": "Wenige Betriebe mit vielen Verbindungen: Tragen die Hubs bei, fahren ihre Nachbarn mit.",
-    "Kleinwelt: viele Gleichgewichte": "Fast alle Betriebe haben denselben Grad, es gibt besonders viele Gleichgewichte; die asynchrone Antwort erreicht eines davon.",
+    "Kleinwelt: viele Gleichgewichte": "Etwa die Hälfte der Betriebe hat denselben Grad, es gibt besonders viele Gleichgewichte; die asynchrone Antwort erreicht eines davon.",
     "Substitute über der Schwelle": "Kontinuierliches Spiel mit q = 1,5: Über der Schwelle q = 1 ist das Gleichgewicht nicht mehr in jedem Netz eindeutig.",
 }

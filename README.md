@@ -12,7 +12,7 @@ Wo mehrere Betriebe von einem Gemeinschaftsgut profitieren, trägt im Gleichgewi
 ## Befunde und Korrekturen gegenüber dem Plan
 
 - **Die Aussage „Gleichgewichte = maximale unabhängige Mengen“** bestätigt sich in jedem Netz (siehe Verifikation). Der Plan nannte „größte gegen kleinste Gleichgewichtsmenge, Median 1,5“ aus einer Vormessung mit anderen Netzgeneratoren; mit den Netzen dieser Demo liegt der Median je nach Art und Größe zwischen 1,33 und 2,00 (Tabelle 1).
-- **„Mehr Verbindung kann schaden“** kommt vor, aber selten (höchstens 2,5 % der Netze je Zelle, Tabelle 1): Der Hook ist die Gleichgewichtsauswahl, nicht dieses Paradox.
+- **„Mehr Verbindung kann schaden“** kommt vor, aber selten bei einer zufällig hinzugefügten Kante (höchstens 2,5 % der Netze je Zelle, Tabelle 1): Der Hook ist die Gleichgewichtsauswahl, nicht dieses Paradox.
 - **Hybride Gleichgewichte der kontinuierlichen Fassung werden nicht berichtet.** Bei δ = 1 bilden zwei Nachbarn mit $x_i + x_j = 1$ ein Kontinuum; die Stützmengen-Aufzählung zählt solche Mengen nur als singulär. Aussagen zu Anteil und Stabilität hybrider Gleichgewichte (Bramoullé und Kranton 2007) sind nicht nachgemessen.
 
 ## Modell
@@ -55,7 +55,7 @@ Alle Zahlen sind in `tests/test_claims.py` nachgerechnet; die Tabellen werden do
 | Kleinwelt-Netz | 20 | 1,68 | 2,00 | 100,0 % | 1,0 % |
 | Kleinwelt-Netz | 24 | 1,80 | 2,00 | 100,0 % | 2,5 % |
 
-Ab n = 12 gibt es in jedem Netz ein Auswahlproblem (das schlechteste Gleichgewicht hat mehr Bereitsteller als das beste). Im skalenfreien Netz ist der Median bei jeder Größe am höchsten (2,00); im Zufalls- und im Kleinwelt-Netz wächst er ab n = 12 mit n.
+Ab n = 12 hatte in allen 200 untersuchten Netzen je Zeile das schlechteste Gleichgewicht mehr Bereitsteller als das beste (ein Auswahlproblem); als Aussage über alle Netze gilt das nicht, vollständige Netze oder getrennte Paare haben lauter gleich große Gleichgewichte. Im skalenfreien Netz ist der Median bei jeder Größe am höchsten (2,00); im Zufalls- und im Kleinwelt-Netz steigt er ab n = 12 nicht fallend mit n (Zufallsnetz: 1,50 / 1,75 / 1,80 / 1,80).
 
 **Tabelle 2: Welches Gleichgewicht entsteht?** n = 14. *Lage* = (|S| − i)/(α − i) im Mittel über die Netze: 0 = bestes, 1 = schlechtestes Gleichgewicht; *trifft das beste* = Anteil der Netze, in denen die Regel ein Gleichgewicht mit der kleinsten Größe erreicht.
 
@@ -77,9 +77,9 @@ Ab n = 12 gibt es in jedem Netz ein Auswahlproblem (das schlechteste Gleichgewic
 | Kleinwelt-Netz | kleinster Grad zuerst | 0,89 | 1,5 % |
 | Kleinwelt-Netz | simultane beste Antwort: Zyklus | – | 100,0 % |
 
-In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichzeitige beste Antwort ab dem leeren Netz in einen Zyklus läuft (nie in ein Gleichgewicht). Dass „Hubs zuerst“ am besten abschneidet, ist ein **Messbefund an einer Heuristik** (Greedy nach Grad), kein Satz; im Kleinwelt-Netz, wo fast alle denselben Grad haben, ist der Vorsprung am kleinsten. Dass die asynchrone Antwort in jedem untersuchten Netz in einem Gleichgewicht endete, ist für alle 207 Graphen mit 2 bis 6 Knoten durch Aufzählung des Beste-Antwort-Graphen bestätigt (er hat keinen Zyklus); ein allgemeiner Beweis ist hier nicht geführt.
+In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichzeitige beste Antwort ab dem leeren Netz in einen Zyklus läuft (nie in ein Gleichgewicht). Dass „Hubs zuerst“ am besten abschneidet, ist ein **Messbefund an einer Heuristik** (Greedy nach Grad), kein Satz; im Kleinwelt-Netz, wo etwa die Hälfte der Betriebe denselben Grad hat, ist der Vorsprung am kleinsten (31,5 % Treffer gegen 45,5 und 60,5 %). Dass die asynchrone Antwort in jedem untersuchten Netz in einem Gleichgewicht endete, ist für alle 207 Graphen mit 2 bis 6 Knoten durch Aufzählung des Beste-Antwort-Graphen bestätigt (er hat keinen Zyklus); ein allgemeiner Beweis ist hier nicht geführt.
 
-**Tabelle 3: Eindeutigkeit bei Substituten.** Anteil der Netze mit genau einem Gleichgewicht (Stützmengen-Aufzählung, n = 8) nach q = δ·|λ_min|.
+**Tabelle 3: Eindeutigkeit bei Substituten.** Anteil der Netze mit genau einem Gleichgewicht (Stützmengen-Aufzählung, n = 8) nach q = δ·|λ_min|; Netze ohne Kante sind ausgelassen (beim Zufallsnetz eines von 100).
 
 | Netzart | q = 0,5 | q = 0,9 | q = 1,1 | q = 1,5 | q = 3,0 |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichz
 | Skalenfreies Netz (Hubs) | 100,0 % | 100,0 % | 99,0 % | 68,0 % | 0,0 % |
 | Kleinwelt-Netz | 100,0 % | 100,0 % | 84,0 % | 14,0 % | 0,0 % |
 
-Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann positiv definit, das Potential streng konkav), darüber nimmt der Anteil mit q ab; bei q = 3,0 hat **jedes** Netz mehrere Gleichgewichte. Bei δ = 1 stimmen in 60 von 60 Netzen die spezialisierten Gleichgewichte (alle $x_i \in \{0, 1\}$) mit den maximalen unabhängigen Mengen überein, und der größte Gesamtaufwand über alle isolierten Gleichgewichte ist gleich α.
+Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann positiv definit, das Potential streng konkav), darüber nimmt der Anteil mit q ab; bei q = 3,0 hatte in allen untersuchten Netzen mit mindestens einer Kante jedes mehrere Gleichgewichte (als Satz nicht belegt). Bei δ = 1 stimmen in 60 von 60 Netzen die spezialisierten Gleichgewichte (alle $x_i \in \{0, 1\}$) mit den maximalen unabhängigen Mengen überein, und der größte Gesamtaufwand über alle isolierten Gleichgewichte ist gleich α.
 
 ## Ehrliche Grenzen
 
@@ -106,7 +106,7 @@ Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann posi
 - **Randfälle:** n = 1, n = 2, leeres Netz, Gleichstand in der Wahl, Grenzen inklusive, Grenzen der Aufzählung, Worst-Case bei n = 30.
 - **Verdikte** als reine Funktionen an handgesetzten Werten; **Presets, Layout, AppTest-Rauchtest** (jeder Button, jeder Regler an Minimum und Maximum), **Footer**, **Laufzeit-Importe**.
 - **Behauptungen:** `tests/test_claims.py` rechnet jede Zahl dieser Datei nach.
-- **Umfang:** 90 Tests, rund zwei Minuten (AppTest, Orakel mit scipy und networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
+- **Umfang:** 90 Tests, Laufzeit in der letzten Messung 2 Minuten 43 Sekunden bei ausgelastetem Rechner, abhängig von der Last (AppTest, Orakel mit scipy und networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
 - **Nicht gelaufen:** Mutationstests (seit 2026-10-28 nicht mehr Teil des Ablaufs); die Aussagenprüfung durch unabhängige Prüfer steht noch aus.
 
 ## Dateistruktur

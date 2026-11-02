@@ -69,7 +69,7 @@ def test_selection_claims_of_the_readme(selection):
     for kind in ("zufall", "kleinwelt"):
         med = [r["median"] for r in selection[kind] if r["n"] >= 12]
         assert med == sorted(med), kind
-    for part in ("zwischen 1,33 und 2,00", "höchstens 2,5 %", "Ab n = 12 gibt es in jedem Netz ein Auswahlproblem", "bei jeder Größe am höchsten (2,00)"):
+    for part in ("zwischen 1,33 und 2,00", "höchstens 2,5 %", "Ab n = 12 hatte in allen 200 untersuchten Netzen je Zeile das schlechteste Gleichgewicht mehr Bereitsteller als das beste", "bei jeder Größe am höchsten (2,00)"):
         assert part in README, part
 
 
@@ -98,7 +98,7 @@ def test_substitute_claims_of_the_readme():
         assert rows[1.1] > rows[1.5] > rows[3.0]
     spec_ok, max_ok, total = R.delta_one_check()
     assert (spec_ok, max_ok, total) == (60, 60, 60) and "60 von 60 Netzen" in README
-    assert "bei q = 3,0 hat **jedes** Netz mehrere Gleichgewichte" in README
+    assert "bei q = 3,0 hatte in allen untersuchten Netzen mit mindestens einer Kante jedes mehrere Gleichgewichte" in README
 
 
 def test_the_atlas_count_named_in_the_readme():
