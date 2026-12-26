@@ -1,7 +1,7 @@
 """Öffentliche Güter im Netz: wer trägt bei, wer fährt mit? - interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Stück 4 der Reihe „Spiele auf Netzen“: Ein Gemeinschaftsgut, das jeder Betrieb selbst bereitstellen oder bei einem bereitstellenden Nachbarn mitnutzen kann
+Zweites Stück der Reihe „Spiele auf Netzen“: Ein Gemeinschaftsgut, das jeder Betrieb selbst bereitstellen oder bei einem bereitstellenden Nachbarn mitnutzen kann
 (Best Shot). Die Gleichgewichte sind die maximalen unabhängigen Mengen des Netzes; die Demo zeigt, wie viel an der Gleichgewichtsauswahl hängt.
 
 Lauffähig mit: streamlit run app.py
@@ -97,7 +97,7 @@ with st.expander("So funktioniert das Spiel", expanded=True):
         """
 1. **Das Spiel.** Jeder Betrieb wählt: *bereitstellen* (Kosten $c < 1$, Nutzen 1) oder *mitfahren* (Nutzen 1, wenn mindestens ein Nachbar bereitstellt; sonst nichts).
 2. **Das Gleichgewicht.** Bereitstellen lohnt genau dann, wenn kein Nachbar bereitstellt. Ein Gleichgewicht ist daher eine Menge $S$ von Bereitstellern, in der niemand einen bereitstellenden Nachbarn hat und jeder Nichtbereitsteller einen: eine **maximale unabhängige Menge**. Die Wohlfahrt ist $n - c\\,|S|$.
-3. **Die Auswahl.** Das beste Gleichgewicht ist die kleinste solche Menge (Größe $i$), das schlechteste die größte ($\\alpha$). Beides zu finden ist im Allgemeinen NP-schwer; hier wird bis $n = 30$ alles aufgezählt.
+3. **Die Auswahl.** Das beste Gleichgewicht ist die kleinste solche Menge (Größe $i$), das schlechteste die größte ($\\alpha$). Die Zahl der Gleichgewichte kann exponentiell mit $n$ wachsen; hier wird bis $n = 30$ alles aufgezählt.
 4. **Substitute.** In der kontinuierlichen Fassung $x_i = \\max(0, 1 - \\delta \\sum_j a_{ij} x_j)$ ist das Gleichgewicht für $q = \\delta |\\lambda_{\\min}| < 1$ eindeutig; darüber nicht mehr zwingend.
         """
     )
@@ -170,7 +170,7 @@ st.markdown("---")
 # --- Experiment 2: Dynamik ----------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Experiment 2: Welches Gleichgewicht entsteht?")
-st.caption("Antworten die Betriebe nacheinander in zufälliger Reihenfolge, endet die Dynamik in einem Gleichgewicht (in allen untersuchten Netzen; ein Beweis steht aus). Gleichzeitiges Antworten ab dem leeren Netz zeigt hier die Zustandsfolge des gewählten Netzes:")
+st.caption("Antworten die Betriebe nacheinander in zufälliger Reihenfolge, endet die Dynamik in jedem Netz in einem Gleichgewicht (Beweis im 📐-Expander). Gleichzeitiges Antworten ab dem leeren Netz zeigt hier die Zustandsfolge des gewählten Netzes:")
 path, how, length = A.simultaneous_best_reply(adj, np.zeros(settings.n, dtype=bool))
 st.plotly_chart(build_simultaneous(path), width="stretch", key="simultaneous_chart")
 st.markdown(("Die gleichzeitige Antwort erreicht in diesem Netz ein Gleichgewicht." if how == "gleichgewicht"
@@ -214,9 +214,9 @@ st.markdown(
 | **Binäre Entscheidung, gleiche Kosten und gleicher Nutzen** | Mit unterschiedlichen Kosten ist nicht jedes Gleichgewicht gleich gut zu vergleichen; die Gleichgewichte bleiben aber die maximalen unabhängigen Mengen, solange c < 1. | – |
 | **Jeder kennt seine Nachbarn und deren Wahl** | Ohne dieses Wissen spielen die Betriebe ein Spiel mit unvollständiger Information. | – |
 | **Keine Verhandlung, keine Kostenteilung** | Wer bereitstellt, trägt die Kosten allein; Ausgleichszahlungen würden die Gleichgewichte verschieben. | Verhandeln-Linie |
-| **Nur Substitute** | Bei Komplementen (Nachbarn erhöhen den Nutzen) gilt die Bedingung am größten Eigenwert, und es gibt ein eindeutiges Gleichgewicht. | Stück 3 (Netzwerkspiel) |
+| **Nur Substitute** | Bei Komplementen (Nachbarn erhöhen den Nutzen) gilt die Bedingung am größten Eigenwert: ist δ·λ_max < 1, gibt es genau ein Gleichgewicht. | Netzwerkspiel |
 | **Kontinuierlich: bei q = 1 ein Kontinuum** | Bei δ = 1 bilden zwei Nachbarn mit $x_i + x_j = 1$ ein ganzes Kontinuum von Gleichgewichten; Aussagen über „hybride“ Gleichgewichte und ihre Stabilität macht die Demo deshalb nicht. | – |
-| **Festes Netz** | Wer sich neu verbindet, ändert das Spiel: Das Netz entsteht hier nicht. | Stück 5 (Netzbildung) |
+| **Festes Netz** | Wer sich neu verbindet, ändert das Spiel: Das Netz entsteht hier nicht. | Netzbildung (Folgestück) |
 | **Synthetische Netze, feste Parameter** | Die Quoten gelten für diese Netzarten bei den genannten n, nicht für echte Betriebe. | – |
 """
 )
@@ -230,17 +230,16 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Gleichgewicht.** $s_i = 1$ ist eine beste Antwort genau dann, wenn kein Nachbar bereitstellt; $s_i = 0$ genau dann, wenn mindestens einer bereitstellt. Ein Profil ist daher ein Gleichgewicht genau dann, wenn $S = \{i : s_i = 1\}$ **unabhängig** (kein Paar von Nachbarn in $S$) und **dominierend** (jeder Betrieb außerhalb hat einen Nachbarn in $S$) ist, also eine **maximale unabhängige Menge**. Jedes Netz hat mindestens eine.
 
-**Wohlfahrt und Auswahl.** Alle $n$ Betriebe haben Zugang, die Wohlfahrt ist $n - c\,|S|$. Das beste Gleichgewicht hat die Größe $i(G)$ (kleinste unabhängige dominierende Menge), das schlechteste $\alpha(G)$ (Unabhängigkeitszahl); beides ist im Allgemeinen NP-schwer. Das Verhältnis $\alpha / i$ misst das Auswahlproblem.
+**Wohlfahrt und Auswahl.** Alle $n$ Betriebe haben Zugang, die Wohlfahrt ist $n - c\,|S|$. Das beste Gleichgewicht hat die Größe $i(G)$ (kleinste unabhängige dominierende Menge), das schlechteste $\alpha(G)$ (Unabhängigkeitszahl). Die Zahl der Gleichgewichte kann exponentiell mit $n$ wachsen (Bramoullé und Kranton 2007, nach Bramoullé, Kranton und D'Amours 2014). Das Verhältnis $\alpha / i$ misst das Auswahlproblem.
 
 **Aufzählung.** Maximale unabhängige Mengen sind die maximalen Cliquen des Komplementnetzes (Bron–Kerbosch mit Pivot). Zur Kontrolle werden für $n \le 14$ alle $2^n$ Mengen geprüft.
 
-**Dynamik.** Die asynchrone beste Antwort ($s_i \leftarrow 1 - \mathbb 1[\text{ein Nachbar stellt bereit}]$, Betriebe nacheinander) endete in jedem untersuchten Netz in einem Gleichgewicht; für alle Netze bis 6 Betriebe ist der Graph der Einzelwechsel zur besten Antwort azyklisch (Test), ein allgemeiner Beweis ist hier nicht geführt. Die gleichzeitige Antwort kann zyklisch sein.
+**Dynamik.** Die asynchrone beste Antwort ($s_i \leftarrow 1 - \mathbb 1[\text{ein Nachbar stellt bereit}]$, Betriebe nacheinander) endet in jedem endlichen Netz in einem Gleichgewicht: Mit $e(S)$ als Zahl der Kanten innerhalb von $S$ erhöht jeder Wechsel die Größe $\Psi = |S|/2 - e(S)$ um mindestens $1/2$ (wer beginnt, hat keinen bereitstellenden Nachbarn; wer aufhört, hat mindestens einen), und es gibt nur endlich viele Profile. Die gleichzeitige Antwort ab dem leeren Netz läuft dagegen in jedem Netz mit mindestens einer Kante in einen Zyklus der Länge 2.
 
-**Substitute (kontinuierlich).** $u_i = x_i - \tfrac12 x_i^2 - \delta\, x_i (Ax)_i$, beste Antwort $x_i = \max(0, 1 - \delta (Ax)_i)$. Das Spiel ist ein Potentialspiel mit $\Phi(x) = \sum_i x_i - \tfrac12 x^\top (I + \delta A)\, x$. Ist $I + \delta A$ positiv definit, also $\delta |\lambda_{\min}(A)| < 1$, ist $\Phi$ streng konkav und das Gleichgewicht eindeutig (eigene Herleitung, durch Aufzählung geprüft); darüber kann es mehrere geben.
+**Substitute (kontinuierlich).** $u_i = x_i - \tfrac12 x_i^2 - \delta\, x_i (Ax)_i$, beste Antwort $x_i = \max(0, 1 - \delta (Ax)_i)$. Das Spiel ist ein Potentialspiel mit $\Phi(x) = \sum_i x_i - \tfrac12 x^\top (I + \delta A)\, x$. Ist $I + \delta A$ positiv definit, also $\delta |\lambda_{\min}(A)| < 1$, ist $\Phi$ streng konkav und das Gleichgewicht eindeutig (Bramoullé, Kranton und D'Amours 2014, Satz 2; in regulären Netzen ist die Bedingung auch notwendig, Folgerung 1); darüber kann es mehrere geben.
 
-**Literatur** (nur Titel und Abstract bzw. Sekundärquellen geprüft, keine Volltexte). Bramoullé, Kranton: *Public Goods in Networks.* Journal of Economic Theory 135(1), 2007, S. 478–494.
-Bramoullé, Kranton, D'Amours: *Strategic Interaction and Networks.* American Economic Review 104(3), 2014, S. 898–930.
-Elliott, Golub: *A Network Approach to Public Goods.* Journal of Political Economy 127(2), 2019, S. 730–776 (kontinuierliche öffentliche Güter mit Komplement-Struktur, hier nur als Einordnung).
+**Literatur.** Gelesen: Bramoullé, Kranton, D'Amours: *Strategic Interaction and Networks.* American Economic Review 104(3), 2014, S. 898–930.
+Nach dieser Arbeit zitiert, nicht selbst gelesen: Bramoullé, Kranton: *Public Goods in Networks.* Journal of Economic Theory 135(1), 2007, S. 478–494.
         """
     )
 

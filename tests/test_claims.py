@@ -88,7 +88,7 @@ def test_the_asynchronous_reply_ended_in_an_equilibrium_in_every_sweep_net():
             rng = np.random.default_rng(seed)
             for a in S.sweep_networks(kind, C.DYN_N, seed, C.SWEEP_NETS):
                 assert A.check_equilibrium(a, A.async_best_reply(a, rng, np.zeros(C.DYN_N, dtype=bool))[0])
-    assert "in jedem untersuchten Netz in einem Gleichgewicht endete" in README
+    assert "Die asynchrone Antwort endet in jedem endlichen Netz in einem Gleichgewicht" in README
 
 
 def test_substitute_claims_of_the_readme():

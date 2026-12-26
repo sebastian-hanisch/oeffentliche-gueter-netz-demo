@@ -2,7 +2,7 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-oeffentliche-gueter-netz-demo.streamlit.app/)**
 
-Zweites Stück der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Vorgänger: [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo), Kante *Komplement gegen Substitut*; geplante Folge: Zahlungsketten, Netzbildung). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Best-Shot-Spiel** auf einem Netz nach Bramoullé und Kranton. Vehikel: ein synthetisches Netz von Betrieben, die ein Gemeinschaftsgut (eine Rampe, ein Zollzugang, ein Tracking-Dienst) selbst bereitstellen oder bei einem bereitstellenden Nachbarn mitnutzen können. Es gibt keine Daten echter Betriebe.
+Zweites Stück der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Vorgänger: [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo), Kante *Komplement gegen Substitut*; Folgestücke: Zahlungsketten, Netzbildung). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Best-Shot-Spiel** auf einem Netz nach Bramoullé und Kranton. Vehikel: ein synthetisches Netz von Betrieben, die ein Gemeinschaftsgut (eine Rampe, ein Zollzugang, ein Tracking-Dienst) selbst bereitstellen oder bei einem bereitstellenden Nachbarn mitnutzen können. Es gibt keine Daten echter Betriebe.
 
 ## Warum dieses Problem
 
@@ -12,7 +12,7 @@ Wo mehrere Betriebe von einem Gemeinschaftsgut profitieren, trägt im Gleichgewi
 
 - **Die Aussage „Gleichgewichte = maximale unabhängige Mengen“** bestätigt sich in jedem Netz (siehe Verifikation). Der Plan nannte „größte gegen kleinste Gleichgewichtsmenge, Median 1,5“ aus einer Vormessung mit anderen Netzgeneratoren; mit den Netzen dieser Demo liegt der Median je nach Art und Größe zwischen 1,33 und 2,00 (Tabelle 1).
 - **„Mehr Verbindung kann schaden“** kommt vor, aber selten bei einer zufällig hinzugefügten Kante (höchstens 2,5 % der Netze je Zelle, Tabelle 1): Der Hook ist die Gleichgewichtsauswahl, nicht dieses Paradox.
-- **Hybride Gleichgewichte der kontinuierlichen Fassung werden nicht berichtet.** Bei δ = 1 bilden zwei Nachbarn mit $x_i + x_j = 1$ ein Kontinuum; die Stützmengen-Aufzählung zählt solche Mengen nur als singulär. Aussagen zu Anteil und Stabilität hybrider Gleichgewichte (Bramoullé und Kranton 2007) sind nicht nachgemessen.
+- **Hybride Gleichgewichte der kontinuierlichen Fassung werden nicht berichtet.** Bei δ = 1 bilden zwei Nachbarn mit $x_i + x_j = 1$ ein Kontinuum; die Stützmengen-Aufzählung zählt solche Mengen nur als singulär. Aussagen zu Anteil und Stabilität hybrider Gleichgewichte sind nicht nachgemessen.
 
 ## Modell
 
@@ -76,7 +76,7 @@ Ab n = 12 hatte in allen 200 untersuchten Netzen je Zeile das schlechteste Gleic
 | Kleinwelt-Netz | kleinster Grad zuerst | 0,89 | 1,5 % |
 | Kleinwelt-Netz | simultane beste Antwort: Zyklus | – | 100,0 % |
 
-In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichzeitige beste Antwort ab dem leeren Netz in einen Zyklus läuft (nie in ein Gleichgewicht). Dass „Hubs zuerst“ am besten abschneidet, ist ein **Messbefund an einer Heuristik** (Greedy nach Grad), kein Satz; im Kleinwelt-Netz, wo etwa die Hälfte der Betriebe denselben Grad hat, ist der Vorsprung am kleinsten (31,5 % Treffer gegen 45,5 und 60,5 %). Dass die asynchrone Antwort in jedem untersuchten Netz in einem Gleichgewicht endete, ist für alle 207 Graphen mit 2 bis 6 Knoten durch Aufzählung des Beste-Antwort-Graphen bestätigt (er hat keinen Zyklus); ein allgemeiner Beweis ist hier nicht geführt.
+In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichzeitige beste Antwort ab dem leeren Netz in einen Zyklus läuft (nie in ein Gleichgewicht). Dass „Hubs zuerst“ am besten abschneidet, ist ein **Messbefund an einer Heuristik** (Greedy nach Grad), kein Satz; im Kleinwelt-Netz, wo etwa die Hälfte der Betriebe denselben Grad hat, ist der Vorsprung am kleinsten (31,5 % Treffer gegen 45,5 und 60,5 %). Die asynchrone Antwort endet in jedem endlichen Netz in einem Gleichgewicht: Jeder Wechsel erhöht |S|/2 − e(S) (e(S) = Kanten innerhalb der Bereitstellermenge S) um mindestens 1/2, und es gibt nur endlich viele Profile; für alle 207 Graphen mit 2 bis 6 Knoten ist der Beste-Antwort-Graph außerdem durch Aufzählung als zyklenfrei bestätigt. Auch der Zyklus der gleichzeitigen Antwort ist kein Zufall der Stichprobe: In jedem Netz mit mindestens einer Kante stellen abwechselnd alle und nur die Betriebe ohne Nachbarn bereit.
 
 **Tabelle 3: Eindeutigkeit bei Substituten.** Anteil der Netze mit genau einem Gleichgewicht (Stützmengen-Aufzählung, n = 8) nach q = δ·|λ_min|; Netze ohne Kante sind ausgelassen (beim Zufallsnetz eines von 100).
 
@@ -86,16 +86,16 @@ In der letzten Zeile je Netzart steht der Anteil der Netze, in denen die gleichz
 | Skalenfreies Netz (Hubs) | 100,0 % | 100,0 % | 99,0 % | 68,0 % | 0,0 % |
 | Kleinwelt-Netz | 100,0 % | 100,0 % | 84,0 % | 14,0 % | 0,0 % |
 
-Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann positiv definit, das Potential streng konkav), darüber nimmt der Anteil mit q ab; bei q = 3,0 hatte in allen untersuchten Netzen mit mindestens einer Kante jedes mehrere Gleichgewichte (als Satz nicht belegt). Bei δ = 1 stimmen in 60 von 60 Netzen die spezialisierten Gleichgewichte (alle $x_i \in \{0, 1\}$) mit den maximalen unabhängigen Mengen überein, und der größte Gesamtaufwand über alle isolierten Gleichgewichte ist gleich α.
+Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann positiv definit, das Potential streng konkav; Bramoullé, Kranton und D'Amours 2014, Satz 2), darüber nimmt der Anteil mit q ab; bei q = 3,0 hatte in allen untersuchten Netzen mit mindestens einer Kante jedes mehrere Gleichgewichte (gemessen, kein Satz). Bei δ = 1 stimmen in 60 von 60 Netzen die spezialisierten Gleichgewichte (alle $x_i \in \{0, 1\}$) mit den maximalen unabhängigen Mengen überein, und der größte Gesamtaufwand über alle isolierten Gleichgewichte ist gleich α.
 
 ## Ehrliche Grenzen
 
 - **Binäre Entscheidung, gleiche Kosten und Nutzen für alle,** feste Netze, bekannte Nachbarn, keine Verhandlung und keine Kostenteilung (Ausgleichszahlungen würden die Gleichgewichte verschieben).
-- **Kontinuierliche Fassung:** Aussagen zu hybriden Gleichgewichten und ihrer Stabilität fehlen (siehe oben). Die Eindeutigkeitsschwelle q = 1 ist eigene Herleitung (positive Definitheit) und durch Aufzählung auf n = 8 bestätigt; „genau dann“ für größere Netze ist nicht nachgemessen.
+- **Kontinuierliche Fassung:** Aussagen zu hybriden Gleichgewichten und ihrer Stabilität fehlen (siehe oben). Unter q = 1 ist das Gleichgewicht eindeutig (Bramoullé, Kranton und D'Amours 2014); notwendig ist die Bedingung nach derselben Arbeit in regulären Netzen, in anderen Netzen sagt q ≥ 1 allein nicht, dass es mehrere gibt.
 - **Heuristikbefund:** Die Rangfolge der Regeln gilt für diese drei Netzarten bei n = 14; sie ist kein Satz über Greedy-Verfahren.
 - **Synthetische Netze mit festen Parametern:** Die Quoten gelten für diese Netzarten und die genannten n, nicht für echte Betriebe; ihre Höhe hängt am Generator.
-- **Literatur:** Alle Angaben beruhen auf Titel, Abstract und Sekundärquellen, nicht auf Volltexten. Elliott und Golub (2019, kontinuierliche öffentliche Güter mit Komplement-Struktur) sind nur Einordnung und nicht nachgebaut.
-- **Gleichgewichtsauswahl ist NP-schwer** (kleinste und größte maximale unabhängige Menge); die Demo zählt bis n = 30 alles auf und sagt über größere Netze nichts.
+- **Literatur:** Gelesen wurde Bramoullé, Kranton und D'Amours, *Strategic Interaction and Networks*, American Economic Review 104(3), 2014, S. 898–930. Bramoullé und Kranton, *Public Goods in Networks*, Journal of Economic Theory 135(1), 2007, S. 478–494, ist nach dieser Arbeit zitiert, nicht selbst gelesen.
+- **Aufzählung nur bis n = 30:** Die Zahl der Gleichgewichte kann exponentiell mit n wachsen; über größere Netze sagt die Demo nichts.
 
 ## Verifikation
 
@@ -105,7 +105,7 @@ Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann posi
 - **Randfälle:** n = 1, n = 2, leeres Netz, Gleichstand in der Wahl, Grenzen inklusive, Grenzen der Aufzählung, Worst-Case bei n = 30.
 - **Verdikte** als reine Funktionen an handgesetzten Werten; **Presets, Layout, AppTest-Rauchtest** (jeder Button, jeder Regler an Minimum und Maximum), **Footer**, **Laufzeit-Importe**.
 - **Behauptungen:** `tests/test_claims.py` rechnet jede Zahl dieser Datei nach.
-- **Umfang:** 90 Tests, Laufzeit in der letzten Messung 2 Minuten 43 Sekunden bei ausgelastetem Rechner, abhängig von der Last (AppTest, Orakel mit scipy und networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
+- **Umfang:** 92 Tests, Laufzeit in der letzten Messung 2 Minuten 43 Sekunden bei ausgelastetem Rechner, abhängig von der Last (AppTest, Orakel mit scipy und networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
 - **Nicht gelaufen:** Mutationstests (seit 2026-10-28 nicht mehr Teil des Ablaufs); die Aussagenprüfung durch unabhängige Prüfer steht noch aus.
 
 ## Dateistruktur
@@ -131,9 +131,9 @@ Unter q = 1 ist das Gleichgewicht in jedem Netz eindeutig (I + δA ist dann posi
 ## Bewusst nicht umgesetzt
 
 - **Hybride Gleichgewichte und Stabilität** der kontinuierlichen Fassung; **gerichtete Netze** (dort ersetzen Kerne die maximalen unabhängigen Mengen).
-- **Kontinuierliche öffentliche Güter mit Komplement-Struktur** (Elliott und Golub) und der Zusammenhang zum Planer-Vergleich in `netzwerkspiel-demo`.
+- **Der Zusammenhang zum Planer-Vergleich** in `netzwerkspiel-demo`.
 - **Ausgleichszahlungen und Verhandlung** über die Kosten (Linie Regeln setzen, verhandeln, kontrollieren).
-- **Netzbildung** (Stück 5), **Zahlungsketten** (Stück 6); **PDF-Export** der Ergebnisse.
+- **Netzbildung** und **Zahlungsketten** (eigene Stücke); **PDF-Export** der Ergebnisse.
 
 ## Lokal ausführen
 
