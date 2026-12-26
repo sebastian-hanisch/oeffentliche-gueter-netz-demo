@@ -92,6 +92,19 @@ Weiter unten: drei Abschnitte **🔬 Experiment**, **🚧 Wo die Annahmen enden*
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/trittbrettfahrer-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manche Güter nützen nicht nur dem, der sie bezahlt: Eine Laderampe oder eine lange Leiter dürfen auch die Nachbarn mitbenutzen. Wer mitnutzt, ohne zu bezahlen, heißt **Trittbrettfahrer**. **Stabil** ist eine Verteilung, in der niemand allein etwas ändern will: Keiner bezahlt, dessen Nachbar schon bezahlt, und jeder hat selbst oder nebenan Zugang.
+
+In einem Netz gibt es dafür meist **mehrere Lösungen**, mit verschieden vielen Bezahlern. Die Demo zeigt, wie weit sie auseinanderliegen, welche einfache Regeln erreichen und was passiert, wenn das Gut des Nachbarn das eigene nur teilweise ersetzt. Alle Netze sind erzeugt, es gibt keine Daten echter Betriebe.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/trittbrettfahrer-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Spiel", expanded=True):
     st.markdown(
         """
@@ -224,6 +237,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/trittbrettfahrer-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Netz von $n$ Betrieben mit der Verbindungsmatrix $A$ und die Kosten $c$ des Bereitstellens. Gesucht sind die Gleichgewichte: Mengen $S$ von Bereitstellern, aus denen niemand allein ausscheren und in die niemand allein eintreten will.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s_i$ | Wahl von Betrieb $i$: 1 = bereitstellen, 0 = mitnutzen |
+| $u_i$ | Nutzen von Betrieb $i$ |
+| $c$ | Kosten des Bereitstellens, bezogen auf den Nutzen 1 |
+| $S$ | Menge der Bereitsteller |
+| $i(G)$, $\alpha(G)$ | kleinste und größte Zahl der Bereitsteller in einem Gleichgewicht |
+| $x_i$ | Aufwand von Betrieb $i$ in der stufenlosen Fassung |
+| $\delta$ | Faktor, mit dem der Aufwand eines Nachbarn den eigenen ersetzt |
+| $\lambda_{\min}(A)$ | kleinster Eigenwert der Verbindungsmatrix |
+| $q$ | Stärke der Kopplung, $q = \delta\,|\lambda_{\min}(A)|$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/trittbrettfahrer-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Spiel (Best Shot).** Spieler $i = 1, \dots, n$ im Netz $A$ wählen $s_i \in \{0, 1\}$ (1 = bereitstellen). Nutzen $u_i = \max(s_i, \max_{j \sim i} s_j) - c\, s_i$ mit $0 < c < 1$.
